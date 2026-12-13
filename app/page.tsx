@@ -1,6 +1,10 @@
 
 "use client";
-import ExploreMap from "@/components/ExploreMap";
+import dynamic from "next/dynamic";
+
+const ExploreMap = dynamic(() => import("@/components/ExploreMap"), {
+  ssr: false,
+});
 import { useEffect, useState } from "react";
 
 const activities = [
@@ -295,8 +299,8 @@ published: "publicadas",
 emptyActivities: "Todavía no has publicado ninguna actividad.",
 edit: "Editar",
 delete: "Eliminar",
-  },
-  profileTitle: "Tu perfil de aprendizaje",
+
+profileTitle: "Tu perfil de aprendizaje",
 profileDescription: "Cuéntale un poco sobre ti a la comunidad.",
 profileName: "Tu nombre",
 profileLocation: "Ubicación",
@@ -306,6 +310,7 @@ profileSkills: "Qué puedo enseñar",
 profileSave: "Guardar perfil",
 profileEdit: "Editar perfil",
 profileEmpty: "Tu perfil está esperando a ser creado.",
+  },
 
   Français: {
     myProfile: "Mon profil",
